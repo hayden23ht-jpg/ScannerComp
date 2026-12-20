@@ -187,7 +187,7 @@ function resolveCatch(sim: PlaySim, p: SimPlayer, ext: number, toBall: Vector3) 
   if (p.ai.aggressive) diff -= 3;
   if (isDef) diff += p.userControlled && p.ai.playBall ? 10 : 18;
   if (p.ai.bobbled) diff -= 10;
-  if (b.isKick && b.mode === 'tumble') diff += 6;
+  if (b.isKick) diff = Math.min(diff, 18) + (b.mode === 'tumble' ? 6 : 0) + (w === 'rain' ? 5 : w === 'snow' ? 3 : 0); // fielding a kick is a set, practised catch
   if (p.ai.snapCatch) diff = 0;
   const margin = skill - diff - 38 + sim.rng.gauss() * 7;
   p.ai.catchCooldown = sim.t + 0.22;

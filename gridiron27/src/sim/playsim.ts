@@ -31,12 +31,13 @@ export function playerForSlot(side: SideData, slot: string, used: Set<string>): 
   const [pos, idx] = m[slot] ?? ['WR', 0];
   const list = dep[pos] ?? [];
   // fatigue-based substitution: skip tired starters if a fresher backup exists
-  const cands = list.slice(idx).concat(list.slice(0, idx)).filter(id => !used.has(id));
+  const out = (id: string) => { const pl = r.players.find(p => p.id === id); return !!pl && (pl.injury.status === 'out' || pl.injury.status === 'IR'); };
+  const cands = list.slice(idx).concat(list.slice(0, idx)).filter(id => !used.has(id) && !out(id));
   let pick = cands[0];
   for (const id of cands.slice(0, 2)) { if ((side.stamina.get(id) ?? 1) > 0.42) { pick = id; break; } }
   if (!pick) {
     // emergency: anyone not used
-    pick = r.players.find(p => !used.has(p.id) && p.pos !== 'K' && p.pos !== 'P')!.id;
+    pick = (r.players.find(p => !used.has(p.id) && !out(p.id) && p.pos !== 'K' && p.pos !== 'P') ?? r.players.find(p => !used.has(p.id))!).id;
   }
   used.add(pick);
   return r.players.find(p => p.id === pick)!;
