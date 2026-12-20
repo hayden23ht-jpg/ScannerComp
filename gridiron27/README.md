@@ -22,6 +22,7 @@ npm run build      # production build into dist/
 npm run preview    # serve the production build on http://localhost:4173
 npm test           # automated tests (rules, scoring, possession, sim, kicks, saves, franchise)
 npm run typecheck  # TypeScript strict type check
+npm run smoke      # browser smoke test against a running preview (needs Playwright + Chromium)
 ```
 
 `dist/` is a static site (relative asset paths), so it can be hosted from any static web server or opened
