@@ -13,6 +13,8 @@ export interface CamInput {
   losZ: number; ballInAir: boolean; airTarget?: THREE.Vector3 | null;
   user?: { pos: THREE.Vector3; yaw: number } | null;
   live: boolean; presnap: boolean;
+  /** viewing from behind the defense (higher, deeper camera so the whole shell is visible) */
+  defense?: boolean;
 }
 
 /** Spring-damped camera rig with several broadcast/gameplay modes and trauma-based shake. */
@@ -33,8 +35,8 @@ export class CameraRig {
     const lat = clamp(f.x * 0.55, -14, 14);
     switch (this.mode) {
       case 'broadcast': case 'wide': {
-        const w = this.mode === 'wide' ? 1.45 : 1;
-        if (i.presnap) { tp.set(lat * 0.6, 9.5 * w, i.losZ - d * 15 * w); tl.set(f.x * 0.7, 0.6, i.losZ + d * 9); }
+        const w = (this.mode === 'wide' ? 1.45 : 1) * (i.defense ? 1.35 : 1);
+        if (i.presnap) { tp.set(lat * 0.6, (i.defense ? 12 : 9.5) * w, i.losZ - d * (i.defense ? 19 : 15) * w); tl.set(f.x * 0.7, 0.6, i.losZ + d * (i.defense ? 3 : 9)); }
         else {
           const air = i.ballInAir && i.airTarget ? i.airTarget : null;
           const lead = air ? air : f.clone().addScaledVector(i.focusVel, 0.35);

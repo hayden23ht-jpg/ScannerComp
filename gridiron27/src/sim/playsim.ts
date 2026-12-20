@@ -356,7 +356,8 @@ export class PlaySim {
       else if (p.side === 'off') offenseAI(this, p, dt, userActive ? ctl : null);
       else if (this.holder()?.team === p.team) offenseAI(this, p, dt, userActive ? ctl : null); // defense after turnover blocks
       else defenseAI(this, p, dt, userActive ? ctl : null);
-      if (userActive && ctl) this.userMove(p, ctl);
+      const scriptedKicker = this.kick.state !== 'none' && this.kick.state !== 'return' && this.kick.state !== 'air' && (p.idx === this.kick.kicker || p.idx === this.kick.holder);
+      if (userActive && ctl && !scriptedKicker) this.userMove(p, ctl);
     }
     // ---- physics
     updateBlocking(this, dt);

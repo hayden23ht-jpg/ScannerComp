@@ -38,7 +38,7 @@ export class Stadium {
       { a: 40, b: 76, r: 18, y0: 1.2, rows: 26, rise: 0.42, run: 0.95 },
       { a: 68, b: 104, r: 30, y0: 18, rows: 20, rise: 0.62, run: 0.95 },
     ];
-    const concrete = new THREE.MeshStandardMaterial({ color: '#5c6068', roughness: 0.9 });
+    const concrete = new THREE.MeshStandardMaterial({ color: '#3f434b', roughness: 0.92 });
     const seatMat = new THREE.MeshStandardMaterial({ color: o.home.primary, roughness: 0.7 });
     for (const t of tiers) this.buildTier(t, concrete, seatMat);
     // podium wall around the field with padding
