@@ -93,7 +93,7 @@ export class SimPlayer {
     const turnRate = (this.isDown ? 0 : 5 + 6 * rating01(this.attrs.agi)) * dt;
     this.yaw = wrapAngle(this.yaw + clamp(wrapAngle(targetYaw - this.yaw), -turnRate, turnRate));
     // gait phase: stride frequency rises with speed
-    this.phase = (this.phase + dt * (sp > 0.2 ? 1.2 + sp * 0.3 : 0)) % 1;
+    this.phase = (this.phase + dt * (sp > 0.2 ? 0.9 + sp * 0.15 : 0)) % 1;
     // stamina
     const effort = (sp / this.maxSpeed) * (this.sprint ? 1 : 0.6) + (this.engaged ? 0.6 : 0);
     const staminaRating = rating01(this.attrs.sta);
