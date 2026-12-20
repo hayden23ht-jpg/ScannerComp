@@ -175,9 +175,8 @@ export class Athlete {
       v.position.set(0, 0.015 * H, -0.01); v.scale.set(1, 1.05, 1.15); this.head.add(v);
     }
     // face (skin visible behind the mask)
-    const face = new THREE.Mesh(geo('face', () => new THREE.SphereGeometry(0.085, 14, 10)), mat('#8d5a3c', 0.6)); face.position.set(0, -0.005, 0.04); face.scale.set(0.9, 1.05, 0.9); this.head.add(face);
+    const face = new THREE.Mesh(geo('face', () => new THREE.SphereGeometry(0.085, 14, 10)), mat(u.skin, 0.6)); face.position.set(0, -0.005, 0.04); face.scale.set(0.9, 1.05, 0.9); this.head.add(face);
   }
-  setSkin(hex: string) { this.root.traverse(o => { const m = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial; if (m && (m as any).isMaterial && o.parent === this.head && (o as THREE.Mesh).geometry === geoCache.get('face')) (o as THREE.Mesh).material = mat(hex, 0.6); }); }
 
   // ------------------------------------------------------------------------- pose
   private _t = new THREE.Vector3(); private _p = new THREE.Vector3(); private _w = new THREE.Vector3(); private _q = new THREE.Quaternion();
